@@ -1,0 +1,8 @@
+# Emacs
+*~
+#*#
+.#*
+*.~undo-tree~
+
+# macOS
+.DS_Store
