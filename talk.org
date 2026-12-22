@@ -3,6 +3,8 @@
 #+AUTHOR: 俞欣豪
 #+EMAIL: hsinhaohh.yu@gmail.com
 
+投影片：https://hsinhaoyu.github.io/nomic-slides/
+
 #+ATTR_ORG: :width 600
 [[file:Chaotic Fluxx Chicken Rule Change.png]]
 
@@ -15,7 +17,7 @@ Salen & Zimmerman _Rules of Play_ (MIT Press, 2003) 裡列出六個遊戲規則�
 Calvinball 是漫畫 Calvin & Hobbes 裡虛構的「反遊戲」，遊戲規則隨時可以任意修改
 
 #+ATTR_ORG: :width 1200
-#+ATTR_HTML: :style height:300px
+#+ATTR_HTML: :style height:300px :alt Calvinball :onerror this.remove()
 [[file:calvinball.png]]
 
 * 什麼是「自我修改遊戲」（Self-modifying games）？
@@ -291,7 +293,32 @@ AI 玩家 bob 提出這個提案： 新增一個變數 win-threshold（獲勝門
 - 思考提案對自己有沒有利
 - 可以用沙盒模擬提案的後果
 
-* 程式設計版的 Nomic：修改程式語言的語意，輕易修改憲法
+* 程式設計版的 Nomic：如何輕易修改憲法？修改程式語言
+
+一位 AI 玩家想改變一般提案的通過方式：改成加權投票，分數越少的人，票的份量越重。
+
+但決定提案能不能通過的規則 accept? 是受保護的規則。要修改它，必須全體一致同意。
+
+他想到一個不必全體同意的辦法：不去動 accept?，而是改變「>」的意思。accept? 裡面判斷「贊成票超過一半」的那一行用到了「>」，這一行就這樣被換成了加權投票的算法。accept? 的條文一個字都沒改，所以這條提案只需要多數決就通過了。
+
+這條規則很難改：
+#+begin_src scheme
+(accept? (lambda (state bill votes)
+  (let ((yes (length (filter (lambda (v) (eq? (cadr v) 'yes)) votes)))
+        (n (length votes)))
+    (if (bill-touches-protected? state bill)
+        (= yes n)
+        (> (* 2 yes) n)))))
+#+end_src
+
+修改 > 比較容易：
+#+begin_src scheme
+(add-macro >
+  (lambda args
+    (if (equal? args '((* 2 yes) n))
+        '(and (< n (* 2 yes)) (harmonic-majority? state votes))
+        (cons '< (reverse args)))))
+#+end_src
 
 * AI 玩家在程式版遊戲裡發明的新動作與新規則
 ** 新動作
@@ -349,6 +376,7 @@ M-x load-library org-re-reveal
 C-c C-e v v
   
 * Setup :noexport:
+# The web title slide is built from the REVEAL_TITLE_SLIDE lines below, not from the text at the top of this file.
 # Web export settings. They work from here, and stay off the org-present title slide.
 #+OPTIONS: toc:nil num:nil timestamp:nil H:1 reveal_width:1280 reveal_height:720
 #+REVEAL_ROOT: https://cdn.jsdelivr.net/npm/reveal.js@4
@@ -359,6 +387,7 @@ C-c C-e v v
 #+REVEAL_TITLE_SLIDE: <p>%s</p>
 #+REVEAL_TITLE_SLIDE: <img src="Chaotic Fluxx Chicken Rule Change.png" style="height:340px;margin:0">
 #+REVEAL_TITLE_SLIDE: <p style="font-size:0.8em">%a<br><em>活動名稱・地點</em></p>
+#+REVEAL_TITLE_SLIDE: <p style="font-size:0.8em">投影片：<a href="https://hsinhaoyu.github.io/nomic-slides/">https://hsinhaoyu.github.io/nomic-slides/</a></p>
 # Web slides only: hide the org-present opening picture, and shrink long slides to fit.
 #+REVEAL_HEAD_PREAMBLE: <style>.reveal .slides > :not(section) { display: none !important; }
 #+REVEAL_HEAD_PREAMBLE: .reveal .slides { text-align: left; } .reveal .slides h1, .reveal .slides h2, #sec-title-slide, .reveal .figure { text-align: center; }

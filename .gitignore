@@ -6,3 +6,6 @@
 
 # macOS
 .DS_Store
+
+# Local only: not licensed for publishing
+calvinball.*
