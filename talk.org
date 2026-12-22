@@ -344,6 +344,9 @@ AI 玩家 bob 提出這個提案： 新增一個變數 win-threshold（獲勝門
 ** 人類玩 Nomic 這種遊戲很辛苦，AI 玩家可以幫助我們研究這種遊戲可以玩成什麼樣子
 ** 像是 Nomic 這種自我修改遊戲，怎麼樣完才算精彩？還不確定
 
+* To export to HTML
+M-x load-library org-re-reveal
+C-c C-e v v
   
 * Setup :noexport:
 # Web export settings. They work from here, and stay off the org-present title slide.
@@ -469,3 +472,4 @@ AI 玩家 bob 提出這個提案： 新增一個變數 win-threshold（獲勝門
 #+begin_src emacs-lisp :results silent
   (menu-bar-mode -1)
 #+end_src
+
