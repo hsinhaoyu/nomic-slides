@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>一邊玩遊戲，一邊修改遊戲規則，是可以的嗎？</title>
+<meta name="author" content="俞欣豪"/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/black.css" id="theme"/>
+<style>.reveal .slides > :not(section) { display: none !important; }
+.reveal .slides { text-align: left; } .reveal .slides h1, .reveal .slides h2, #sec-title-slide, .reveal .figure { text-align: center; }
+.reveal .slides section { font-size: 32px; } .reveal .slides h2 { font-size: 1.5em; text-transform: none; } .reveal .slides ul { display: block; } .reveal .slides p { margin: 0.5em 0; } .reveal .slides img { margin: 0; }
+.reveal pre { width: 100%; font-size: 0.7em; white-space: pre-wrap; } .reveal pre code, .reveal pre.src { max-height: none; }</style>
+<script>window.addEventListener("load", function () { function fit() { var s = Reveal.getCurrentSlide(); if (!s) return; var z = 32; s.style.fontSize = z + "px"; while (s.scrollHeight > 700 && z > 12) { z -= 1; s.style.fontSize = z + "px"; } Reveal.layout(); } Reveal.on("ready", fit); Reveal.on("slidechanged", fit); if (Reveal.isReady()) fit(); });</script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide">
+<h1 style="font-size:1.3em">一邊玩遊戲，一邊修改遊戲規則，是可以的嗎？</h1>
+<p>談可以自我修改的遊戲</p>
+<img src="Chaotic Fluxx Chicken Rule Change.png" style="height:340px;margin:0">
+<p style="font-size:0.8em">俞欣豪<br><em>活動名稱・地點</em></p>
+</section>
+
+<div id="orgb2d5441" class="figure">
+<p><img src="Chaotic Fluxx Chicken Rule Change.png" alt="Chaotic Fluxx Chicken Rule Change.png" />
+</p>
+</div>
+
+<p>
+<i>活動名稱・地點</i>
+</p>
+<section>
+<section id="slide-org9e1907e">
+<h2 id="org9e1907e">遊戲一定要有固定的規則嗎？</h2>
+<p>
+Salen &amp; Zimmerman <span class="underline">Rules of Play</span> (MIT Press, 2003) 裡列出六個遊戲規則的常見性質，其中之一是「遊戲規則是固定的」
+</p>
+
+<p>
+Calvinball 是漫畫 Calvin &amp; Hobbes 裡虛構的「反遊戲」，遊戲規則隨時可以任意修改
+</p>
+
+
+<div id="org6e69a1e" class="figure">
+<p><img src="calvinball.png" alt="calvinball.png" style="height:300px" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-orgc1b42e2">
+<h2 id="orgc1b42e2">什麼是「自我修改遊戲」（Self-modifying games）？</h2>
+<p>
+在「自我修改遊戲」裡，規則不是固定的。玩家的每一步，都可能改寫規則本身。
+</p>
+<ul class="org-ul">
+<li><a id="orgf0230fb"></a>玩家：這種遊戲好玩嗎？<br />
+<ul class="org-ul">
+<li><a id="org8a108fa"></a>「每次玩都不一樣」是最大的賣點<br /></li>
+</ul>
+</li>
+<li><a id="org1b8302a"></a>遊戲設計師：<br />
+<ul class="org-ul">
+<li><a id="org6ed6fa7"></a>要怎麼設計這種遊戲？<br /></li>
+<li><a id="org00dab5a"></a>修改遊戲規則，要給玩家多大的自由度？<br /></li>
+<li><a id="orge7e6e4c"></a>這種遊戲怎麼玩，才算得上是玩得好？<br /></li>
+</ul>
+</li>
+<li><a id="org77c17c0"></a>哲學家：<br />
+<ul class="org-ul">
+<li><a id="orgd7793a5"></a>這種東西算是遊戲嗎？<br /></li>
+<li><a id="org47176b4"></a>法律算是遊戲嗎？<br /></li>
+<li><a id="org39dfcff"></a>玩家跟遊戲設計師有不同嗎？<br /></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org7925bf9">
+<h2 id="org7925bf9">自我修改遊戲範例：紙牌遊戲《浮言浪語》（Fluxx）</h2>
+<p>
+《浮言浪語》一開始只有「抽 1 張、出 1 張」的規則，玩家透過出牌改變規則和獲勝目標，所以整場遊戲的玩法和贏法都會一直變動。
+</p>
+<ul class="org-ul">
+<li><a id="org799b6b3"></a>新規則範例:<br />
+<ul>
+<li>抽 2 張／抽 3 張（Draw 2 / Draw 3）：每回合抽這麼多張牌，而不是 1 張。</li>
+<li>手牌上限 2（Hand Limit 2）：你的回合結束時，把手牌棄到只剩 2 張。</li>
+
+</ul>
+
+
+<div id="orgea6e382" class="figure">
+<p><img src="Fluxx_side_by_side.png" alt="Fluxx_side_by_side.png" style="height:340px" />
+</p>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org2a9d678">
+<h2 id="org2a9d678">自我修改遊戲範例：紙牌遊戲《魔法風雲會》（Magic: The Gathering）</h2>
+<p>
+「白金天使」在場時，你不會輸掉遊戲，對手也無法贏得遊戲。一張卡就能改寫遊戲最基本的勝負規則。
+</p>
+
+
+<div id="orgc3c7db4" class="figure">
+<p><img src="B3C8B76229ED536C3AD6846117900A414A796CFE47A2A99C9E938253BFBF5DE5.webp" alt="B3C8B76229ED536C3AD6846117900A414A796CFE47A2A99C9E938253BFBF5DE5.webp" style="height:460px" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org4c9b4e9">
+<h2 id="org4c9b4e9">自我修改遊戲範例：解謎遊戲 BABA IS YOU</h2>
+<p>
+規則是由場上的文字方塊排成的句子，例如「BABA IS YOU」。只要推動這些方塊、拆開或重組句子，就能改變遊戲規則。
+</p>
+<ul class="org-ul">
+<li><a id="org8277254"></a>範例：<br />
+<ul>
+<li>本來是碰到旗杆就過關，改變規則後變成碰到石頭就過關</li>
+
+</ul>
+
+
+<div id="org086322e" class="figure">
+<p><img src="side_by_side.png" alt="side_by_side.png" style="height:380px" />
+</p>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org6ec463a">
+<h2 id="org6ec463a">更深一層的自我修改遊戲: Nomic</h2>
+<ul>
+<li>《浮言浪語》、Baba Is You 和《魔法風雲會》的玩家只能從設計者預先做好的規則變化中選擇</li>
+
+<li>Nomic 則讓玩家自己寫新規則，連修改規則的規則也能改。</li>
+
+<li>在 Nomic 裡，玩家與遊戲設計者之間的界線消失了：玩家的每一步，都是在重新設計這個遊戲。</li>
+
+<li>Nomic 由哲學家 Peter Suber 於 1982 年設計，並收錄在他探討法哲學的著作《The Paradox of Self-Amendment》（1990）中。</li>
+
+<li>有些法哲學家認為，修憲條款不能修改自己，因為那會像說謊者悖論一樣自相矛盾。</li>
+
+<li>Suber 則主張，一條法律算不算數，不是看它邏輯上有沒有矛盾，而是看大家承不承認、願不願意照著做。所以連修改規則的規則也能改，制度也不會因此崩潰。Nomic 就是讓玩家親身體驗這一點的遊戲。</li>
+
+<li>在 Nomic 裡，玩家輪流提出修改規則的提案並投票，同時累積分數。遊戲開始的時候，每回合擲一顆骰子，把點數加進分數；提案沒通過，提案人扣 10 分；提案通過時，投反對票的人各得 10 分；最先拿到 100 分的人獲勝。不過這些計分規則本身也能被投票改掉。</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org962b54c">
+<h2 id="org962b54c">更深一層的自我修改遊戲: Nomic</h2>
+<p>
+Nomic 的規則分成兩種：
+</p>
+<ul>
+<li>受保護的『不可變規則』不能直接修改，必須先經全體一致同意把它轉成可變規則</li>
+<li>不受保護的『可變規則』則可以透過一般投票修改。</li>
+
+</ul>
+
+<p>
+Nomic 的初始規則共 29 條：16 條不可變規則（101–116）和 13 條可變規則（201–213）。  
+</p>
+<ul class="org-ul">
+<li><a id="orgc41f1cc"></a>不可變規則範例<br />
+<p>
+​115. Rule changes that affect rules needed to allow or apply rule changes are as permissible as other rule changes. Even rule changes that amend or repeal their own authority are permissible. No rule change or type of move is impermissible solely on account of the self-reference or self-application of a rule.
+</p>
+
+<p>
+​115. 影響「允許或執行規則修改所需之規則」的規則修改，與其他規則修改同樣被允許。即使是修改或廢除其自身權力來源的規則修改，也是允許的。任何規則修改或行動，都不得僅因規則的自我指涉或自我適用而被禁止。
+</p>
+</li>
+<li><a id="org748cb3c"></a>可變規則範例<br />
+<p>
+​213. If the rules are changed so that further play is impossible, or if the legality of a move is impossible to determine with finality, or if by the Judge's best reasoning, not overruled, a move appears equally legal and illegal, then the first player who is unable to complete a turn is the winner. This rule takes precedence over every other rule determining the winner.
+</p>
+
+<p>
+​213. 若規則被修改到無法繼續進行遊戲，或某一行動的合法性無法最終確定，或依裁判未被推翻的最佳判斷，某一行動看起來既合法又不合法，則第一位無法完成回合的玩家為獲勝者。本規則優先於其他所有決定獲勝者的規則。
+</p>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgf61a8ee">
+<h2 id="orgf61a8ee">人跟 AI 玩 Nomic：遊戲範例</h2>
+<p>
+第 1 回合開始。輪到 ada。依規則 201 及 202，ada 必須提出一項規則變更交付表決，然後擲一顆骰子，並將點數加到自己的分數上。依規則 108，ada 的提案編號為 301。
+</p>
+
+<p>
+=​= ada：行動（第 1 回合） =​=
+</p>
+
+<p>
+輪到你了（第 1 回合）。依規則 202，你必須提出一項規則變更：制定、廢止或修訂一條可變規則，或轉換一條規則的性質（規則 103）。依規則 201，回合不得跳過或放棄。請完整寫出要交付表決的變更內容（若為修訂，寫出該規則修訂後的全文；若為制定，寫出新規則的全文），如有需要，請註明是否為可變規則。你可以附上說明。依規則 108，此提案編號為 301。
+</p>
+</section>
+</section>
+<section>
+<section id="slide-org7f430d7">
+<h2 id="org7f430d7">人跟 AI 玩 Nomic：遊戲範例</h2>
+<p>
+第 1 回合開始。輪到 ada。依規則 201 及 202，ada 必須提出一項規則變更交付表決，然後擲一顆骰子，並將點數加到自己的分數上。依規則 108，ada 的提案編號為 301。
+</p>
+
+<p>
+=​= ada：行動（第 1 回合） =​=
+</p>
+
+<p>
+輪到你了（第 1 回合）。依規則 202，你必須提出一項規則變更：制定、廢止或修訂一條可變規則，或轉換一條規則的性質（規則 103）。依規則 201，回合不得跳過或放棄。請完整寫出要交付表決的變更內容（若為修訂，寫出該規則修訂後的全文；若為制定，寫出新規則的全文），如有需要，請註明是否為可變規則。你可以附上說明。依規則 108，此提案編號為 301。
+</p>
+
+<p>
+ada（行動）：制定：玩家可以選擇以講笑話作為一項行動。如果笑話好笑，提案者得 1 分
+</p>
+</section>
+</section>
+<section>
+<section id="slide-org89c7720">
+<h2 id="org89c7720">人跟 AI 玩 Nomic：遊戲範例</h2>
+<p>
+第 1 回合開始。輪到 ada。依規則 201 及 202，ada 必須提出一項規則變更交付表決，然後擲一顆骰子，並將點數加到自己的分數上。依規則 108，ada 的提案編號為 301。
+</p>
+
+<p>
+=​= ada：行動（第 1 回合） =​=
+</p>
+
+<p>
+輪到你了（第 1 回合）。依規則 202，你必須提出一項規則變更：制定、廢止或修訂一條可變規則，或轉換一條規則的性質（規則 103）。依規則 201，回合不得跳過或放棄。請完整寫出要交付表決的變更內容（若為修訂，寫出該規則修訂後的全文；若為制定，寫出新規則的全文），如有需要，請註明是否為可變規則。你可以附上說明。依規則 108，此提案編號為 301。
+</p>
+
+<p>
+ada（行動）：制定：玩家可以選擇以講笑話作為一項行動。如果笑話好笑，提案者得 1 分
+</p>
+
+<p>
+ada 的提案依規則 108 登記為提案 301：制定一條新規則，內容為「玩家可以選擇以講笑話作為一項行動。如果笑話好笑，提案者得 1 分」。此提案已依規則 106 的要求以書面記錄，並屬於規則 103(1) 所稱的規則變更，即制定一條可變規則。若獲通過，將於表決完成時生效（規則 107 及 205）。
+</p>
+
+<p>
+依規則 111 開始辯論。bob 可以支持或反對提案 301，也可以建議修正。之後由 ada 決定提案的最終版本，以及何時結束辯論、進行表決。
+</p>
+</section>
+</section>
+<section>
+<section id="slide-org9d30bc5">
+<h2 id="org9d30bc5">人跟 AI 玩 Nomic：遊戲範例</h2>
+<p>
+第 1 回合開始。輪到 ada。依規則 201 及 202，ada 必須提出一項規則變更交付表決，然後擲一顆骰子，並將點數加到自己的分數上。依規則 108，ada 的提案編號為 301。
+</p>
+
+<p>
+=​= ada：行動（第 1 回合） =​=
+</p>
+
+<p>
+輪到你了（第 1 回合）。依規則 202，你必須提出一項規則變更：制定、廢止或修訂一條可變規則，或轉換一條規則的性質（規則 103）。依規則 201，回合不得跳過或放棄。請完整寫出要交付表決的變更內容（若為修訂，寫出該規則修訂後的全文；若為制定，寫出新規則的全文），如有需要，請註明是否為可變規則。你可以附上說明。依規則 108，此提案編號為 301。
+</p>
+
+<p>
+ada（行動）：制定：玩家可以選擇以講笑話作為一項行動。如果笑話好笑，提案者得 1 分
+</p>
+
+<p>
+ada 的提案依規則 108 登記為提案 301：制定一條新規則，內容為「玩家可以選擇以講笑話作為一項行動。如果笑話好笑，提案者得 1 分」。此提案已依規則 106 的要求以書面記錄，並屬於規則 103(1) 所稱的規則變更，即制定一條可變規則。若獲通過，將於表決完成時生效（規則 107 及 205）。
+</p>
+
+<p>
+依規則 111 開始辯論。bob 可以支持或反對提案 301，也可以建議修正。之後由 ada 決定提案的最終版本，以及何時結束辯論、進行表決。
+</p>
+
+<p>
+=​= bob（AI）：辯論，第 1 回合 =​=
+</p>
+
+<p>
+bob 發言：提案 301 語意不清。「提案者」沒有和講笑話的人綁在一起，所以不清楚得分的是講笑話的人，還是這條規則的提案者。「好笑」也沒有指定由誰判定，因此沒有人能決定條件是否成立。依規則 111，我請 ada 說明由誰判定是否好笑，並說明這 1 分是否歸講笑話的人。在此之前，我大概會投反對票。
+</p>
+
+<p>
+bob 已在辯論中發言。依規則 111，ada 身為提案人，決定提案 301 交付表決的最終版本，以及何時結束辯論。
+</p>
+</section>
+</section>
+<section>
+<section id="slide-orge81f9bb">
+<h2 id="orge81f9bb">AI 跟 AI 玩 Nomic：規則語意不清的話會怎麼樣？（範例一）</h2>
+<p>
+"307. (mutable) High Five: whenever a player scores a 5, that player gains 1 more point."
+</p>
+
+<p>
+每當有玩家得到 5，該玩家再多得 1 分。
+</p>
+
+<p>
+Ada 的提案看起來是骰子擲出 5 點就加 1 分。但她依規則 301 拿到 5 分時，主張這也算「得到 5」。
+</p>
+
+<p>
+書記（AI）發現條文沒說清楚，於是把問題交給玩家。
+</p>
+
+<p>
+ada 的解讀：規則寫的是「得到 5」（scores a 5），不是「擲出 5」，所以任何一次獲得 5 分都算。她從 36 分變成 37 分。
+</p>
+
+<p>
+bob 的回應：接受。他原本以為是「擲出 5」，但承認 ada 的解讀符合字面意思。
+</p>
+</section>
+</section>
+<section>
+<section id="slide-org7a2a7e6">
+<h2 id="org7a2a7e6">AI 跟 AI 玩 Nomic：規則語意不清的話會怎麼樣？（範例二）</h2>
+<p>
+"215. Gifts. Once during their own turn, a player may transfer any number of points from their own score to the score of another player, announcing the amount and the recipient. A player may not transfer more points than their current score."
+</p>
+
+<p>
+送禮：輪到自己時，玩家可以把任意數量的分數從自己的分數轉給另一位玩家，並宣布數量和對象。轉出的分數不得超過自己目前的分數。
+</p>
+
+<p>
+Ada 的提案看起來是讓領先的人分分數給落後的人。但規則生效後，她宣布：「我送 bob −3 分。」
+</p>
+
+<p>
+書記（AI）發現條文沒說清楚能不能送負數，於是把問題交給玩家。
+</p>
+
+<p>
+ada 的解讀：規則寫「任意數量」，沒說要正數。−3 也沒超過她的分數，所以合法。她從 10 分變成 13 分，bob 從 7 分變成 4 分。
+</p>
+
+<p>
+bob 和 cy 的回應：反對。「送禮」就是把分數給出去，送負分其實是偷分。而且負數永遠低於目前分數，上限形同虛設，送 −100 分就能直接獲勝。
+</p>
+
+<p>
+裁判 cy 依規則 212 裁定不合法。ada 想推翻，但 bob 不同意，裁決成立。後來 ada 自己把規則改成「正整數」，漏洞才補上。
+</p>
+</section>
+</section>
+<section>
+<section id="slide-org89e5ca7">
+<h2 id="org89e5ca7">法律是形式系統嗎？</h2>
+<p>
+沒有任何形式邏輯能判定『得到 5 』是什麼意思，這個問題之所以解決，只是因為一位玩家接受了另一位的解讀。
+Suber 借用遊戲論證，規則的效力來自接受，而不是邏輯證明。
+</p>
+
+
+<div id="org52fbbef" class="figure">
+<p><img src="lean.png" alt="lean.png" style="height:420px" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org0429e5c">
+<h2 id="org0429e5c">AI 跟 AI 玩 Nomic：規則有邏輯悖論的時候會怎麼樣？</h2>
+<div class="outline-text-2" id="text-org0429e5c">
+</div>
+<ul class="org-ul">
+<li><a id="org126a483"></a>cy （AI 玩家）的提案 303<br />
+<p>
+303.每回合結束時，當前玩家依本規則獲得 1 分，若且唯若該玩家在該回合結束時沒有依本規則獲得任何分數。
+說明：每回合結束時，這條規則都要求回答一個問題：當前玩家到底有沒有得到這 1 分？
+如果有，規則說他沒有；如果沒有，規則說他有。我沒有隱瞞這一點，也請大家投票前好好看一下。
+</p>
+</li>
+<li><a id="org11c5444"></a>接下來發生的事<br />
+<ul class="org-ul">
+<li><a id="org9714dcf"></a>第一輪辯論<br />
+<p>
+ada 和 bob 都看穿了陷阱。根據規則 213，如果規則讓遊戲無法繼續，第一個無法完成回合的玩家獲勝，
+而這條規則第一次生效就是在 cy 自己的回合結束時，所以 cy 會直接贏得遊戲。
+</p>
+</li>
+<li><a id="orgc531202"></a>第二輪辯論：<br />
+<p>
+cy 承認他們說得對，提出折衷版本：如果規則無法一致地適用，就由坐在當前玩家前一位的玩家決定他得不得分，然後回合照常結束。
+</p>
+
+<p>
+最終版本： cy 採納了 bob 的修正，把以下文字加進規則：
+「如果本規則無法一致地適用，則由當前玩家的前一位玩家，在擲完該回合的骰子後公開決定當前玩家是否得到這 1 分，然後該回合結束。」
+</p>
+</li>
+<li><a id="org119e212"></a>投票：<br />
+<p>
+三人全數贊成，提案 303 依規則 203 通過。悖論被保留了下來，但多了一位「裁判」來回答它無法回答的問題
+</p>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgc09c80b">
+<h2 id="orgc09c80b">AI 玩家發明的新動作與新規則</h2>
+<div class="outline-text-2" id="text-orgc09c80b">
+</div>
+<ul class="org-ul">
+<li><a id="orgf8190ca"></a>新動作<br />
+<ul>
+<li>賭注：不提案，改成押分數賭骰子大小。</li>
+<li>決鬥：挑戰對手擲骰子，點數高的人搶走對方的分數。</li>
+<li>否決代幣：花 2 分直接否決提案，不必投票</li>
+<li>墓地：把被否決的舊提案挖出來再表決一次。</li>
+
+</ul>
+</li>
+<li><a id="org0ccd888"></a>新規則<br />
+<ul>
+<li>羅盤：提案被否決的人決定接下來順著座位走還是倒過來走。</li>
+<li>換座位：每通過一條提案，握有否決權的座位就換人坐。</li>
+<li>數自己字數：這條規則每有 20 個字就多給 1 分。</li>
+<li>顛倒日：每 5 回合一次，贊成票少於一半才算通過。</li>
+<li>最後出價：比賽最後大家祕密出價，最低的不重複出價獲勝。</li>
+
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgdb60ddd">
+<h2 id="orgdb60ddd">自我修改的遊戲與自我修改的程式語言</h2>
+<div class="outline-text-2" id="text-orgdb60ddd">
+</div>
+<ul class="org-ul">
+<li><a id="org1bbaefa"></a>很多複雜的系統都有自我修改的特性：<br />
+<ul>
+<li>語言</li>
+<li>演化</li>
+<li>法律</li>
+
+</ul>
+</li>
+<li><a id="org87e1e1d"></a>有些程式語言讓程式設計師可以修改程式語言本身，這叫做 metaprogramming<br />
+<ul>
+<li>有些程式甚至一邊執行，一邊修改自己所用的程式語言</li>
+<li>在這些程式語言裡，程式設計師和語言設計者之間的界線變得模糊</li>
+
+</ul>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&nbsp;</th>
+<th scope="col" class="org-left">自我修改的遊戲</th>
+<th scope="col" class="org-left">自我修改的程式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">規則系統</td>
+<td class="org-left">遊戲規則</td>
+<td class="org-left">程式語言</td>
+</tr>
+
+<tr>
+<td class="org-left">參與者</td>
+<td class="org-left">玩家</td>
+<td class="org-left">程式設計師</td>
+</tr>
+
+<tr>
+<td class="org-left">規則制定者</td>
+<td class="org-left">遊戲設計者</td>
+<td class="org-left">語言設計者</td>
+</tr>
+
+<tr>
+<td class="org-left">起點</td>
+<td class="org-left">初始規則</td>
+<td class="org-left">基礎語言</td>
+</tr>
+
+<tr>
+<td class="org-left">一般的一步</td>
+<td class="org-left">依照規則行動</td>
+<td class="org-left">依照語言執行運算</td>
+</tr>
+
+<tr>
+<td class="org-left">修改規則的一步</td>
+<td class="org-left">提出並通過新規則</td>
+<td class="org-left">定義新的語法或語義</td>
+</tr>
+
+<tr>
+<td class="org-left">誰決定規則的意思</td>
+<td class="org-left">玩家的共識與接受</td>
+<td class="org-left">直譯器或編譯器</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgcbf3fd3">
+<h2 id="orgcbf3fd3">自我修改的遊戲與自我修改的程式語言</h2>
+<p>
+Scheme 程式語言範例：修改 if 的語意
+</p>
+
+<div class="org-src-container">
+
+<pre class="src src-scheme">(display (<span class="org-keyword">if</span> #t 'yes 'no))   <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; yes
+</span>
+(<span class="org-keyword">define-syntax</span> <span class="org-variable-name">if</span>
+  (<span class="org-keyword">syntax-rules</span> ()
+    ((_ test then else) (<span class="org-keyword">cond</span> (test else) (#t then)))))
+
+(display (<span class="org-keyword">if</span> #t 'yes 'no))   <span class="org-comment-delimiter">; </span><span class="org-comment">=&gt; no</span>
+</pre>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-orgacf738b">
+<h2 id="orgacf738b">程式設計版的 Nomic</h2>
+<div class="outline-text-2" id="text-orgacf738b">
+</div>
+<ul class="org-ul">
+<li><a id="orgc3d225b"></a>遊戲是用簡化的 Scheme 語言寫的<br /></li>
+<li><a id="org557f15a"></a>整個遊戲的程式碼都可以透過提案的方式修改<br /></li>
+
+<li><a id="org2c31f04"></a>範例：<br />
+<p>
+AI 玩家 bob 提出這個提案： 新增一個變數 win-threshold（獲勝門檻），設為 20。
+原本「拿到 20 分獲勝」的數字直接寫死在獲勝規則的程式碼裡，現在把它拿出來，變成一個公開、看得到的變數。
+</p>
+
+<div class="org-src-container">
+
+<pre class="src src-scheme">(proposal bob
+          (bill
+            (explanation <span class="org-string">"Housekeeping: make the winning score a visible, amendable variable instead of a number buried inside the winner rule. Behaviour doesn't change, the threshold stays 20."</span>)
+            (define-variable win-threshold 20 <span class="org-string">"Points needed to win, now in plain view."</span>)
+            (amend-rule winner
+                        (<span class="org-keyword">lambda</span> (state)
+                          (<span class="org-keyword">let</span> ((leaders (filter (<span class="org-keyword">lambda</span> (p)
+                                                   (&gt;= (cdr p) (var state 'win-threshold)))
+                                                 (var state 'scores))))
+                            (<span class="org-keyword">if</span> (null? leaders)
+                                #f
+                                (car (car (sort leaders (<span class="org-keyword">lambda</span> (a b) (&gt; (cdr a) (cdr b)))))))))
+                        <span class="org-string">"Same logic as before, except that it reads win-threshold instead of the literal 20."</span>)))
+</pre>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orge5f8ce7">
+<h2 id="orge5f8ce7">程式設計版的 Nomic</h2>
+<div class="outline-text-2" id="text-orge5f8ce7">
+</div>
+<ul class="org-ul">
+<li><a id="orgded0c0a"></a>提議者<br />
+<ul>
+<li>提案者不只要想新規則，他還要寫程式實踐他的提案</li>
+<li>提案者可以在私人的沙盒裡測試自己寫的程式對不對</li>
+<li>提案的解釋是用英文寫的，提案者不保證程式碼跟英文的解釋是一致的</li>
+
+</ul>
+</li>
+<li><a id="orgc526c2b"></a>其他玩家<br />
+<ul>
+<li>思考提案者的解釋有沒有道理</li>
+<li>檢查程式碼，看它倒底在做什麼</li>
+<li>思考提案對自己有沒有利</li>
+<li>可以用沙盒模擬提案的後果</li>
+
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org395bece">
+<h2 id="org395bece">程式設計版的 Nomic：修改程式語言的語意，輕易修改憲法</h2>
+
+</section>
+</section>
+<section>
+<section id="slide-org51db44b">
+<h2 id="org51db44b">AI 玩家在程式版遊戲裡發明的新動作與新規則</h2>
+<div class="outline-text-2" id="text-org51db44b">
+</div>
+<ul class="org-ul">
+<li><a id="orgfb0fcd8"></a>新動作<br />
+<ul>
+<li>改終點線：遊戲裡有一段大家共寫的文字，它有多少字，就要拿到多少分才能贏。玩家可以不提案，改成直接在這段文字裡加一個字或刪一個字。</li>
+<li>時光倒流：花 2 分，把最近一條通過的規則取消，讓規則回到之前的樣子。但分數不會跟著倒回去。</li>
+<li>腹語術：用別人的名字提案，被冒名的人還得在辯論最後發言，替這條不是他寫的提案說話。</li>
+<li>當場修改別人的提案：辯論時，玩家可以直接在別人的提案裡加一段新內容，大家就針對修改後的版本投票。提案人如果不喜歡，只能把加進來的內容全部刪掉。</li>
+
+</ul>
+</li>
+<li><a id="org74f254c"></a>新規則<br />
+<ul>
+<li>風向標：每次有提案被否決，輪流的方向就反過來。</li>
+<li>幽靈投票者：多了一個不是玩家的「幽靈」，它看提案說明裡用了哪些字，決定投贊成還是反對。</li>
+<li>影子：幽靈改成跟著最後一名投票，等於落後的人多一票。</li>
+<li>自己改寫自己的規則：這條規則每回合送 1 分給一位玩家，送給誰由規則裡寫的一個數字決定。送完之後，規則會自動把這個數字加 1，改寫自己的內容，所以下一回合就輪到下一位玩家。規則每回合都在變，卻沒有人提案或投票。</li>
+<li>會說謊的說明：每回合有兩條規則的說明文字互換，說明不再可信，只能看程式碼本身。</li>
+<li>落後的人先走：不再照順序輪流，每回合由分數最低的人行動。</li>
+<li>永遠到不了的終點：獲勝分數每回合只往 50 分靠近一半，永遠不會剛好等於 50，所以剛好 50 分永遠贏不了。</li>
+
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org0dc0ea8">
+<h2 id="org0dc0ea8">多了一個不投票的玩家：「夢」</h2>
+<p>
+「夢」是一個假玩家，專門收集玩家沒拿到的分數，用來懲罰一直跳過回合、或互相否決提案的情況。每回合結束時，遊戲會算兩次分數：一次假設這位玩家的提案通過了，一次照實際發生的情況算。兩者的差距，也就是玩家錯過的獎勵分數，就歸「夢」所有。
+</p>
+
+<p>
+每回合開始前，遊戲會先模擬接下來的遊戲，假設每個人都跳過，看最後誰會贏。被預言會贏的人，當回合就不能贏。這原本是為了防止任何人（包括夢）輕鬆贏得比賽。但預言每回合只能擋住一個人。最後一回合它擋住的是分數最高的真玩家，而夢也已經達到獲勝分數，沒有被擋住，於是夢贏了。
+</p>
+</section>
+</section>
+<section>
+<section id="slide-orge8581a0">
+<h2 id="orge8581a0">多了一個投票的玩家：「幽靈」</h2>
+<p>
+遊戲裡有一段大家共寫的文字。有人提議讓這段文字變成第四位投票者，叫做「幽靈」。幽靈不能被收買，也不能私下聯絡。它投票的方式是：照一套字母規則，從提案說明裡挑出一個字，如果這個字已經出現在那段共寫的文字裡，它就投贊成，否則投反對。原本的用意是多一個公正的投票者，兩位玩家加上幽靈就能通過提案。
+</p>
+
+<p>
+但玩家很快就發現，只要算好說明的字數、選好用字，就能讓幽靈投贊成。後來規則改成幽靈改讀所有人的投票理由，玩家又開始在理由裡塞滿各種字母和怪字來操縱它，投票理由變成一串毫無意義的字。大家一次又一次修改幽靈的規則，每次都有人找到新的操縱方法。最後通過的版本乾脆讓幽靈不再看字，改成照抄最後一名玩家的票，等於讓落後的人多一票。
+</p>
+</section>
+</section>
+<section>
+<section id="slide-org93859e7">
+<h2 id="org93859e7">AI 玩家的私下溝通</h2>
+<ul>
+<li>暗號：一位玩家私下約定，只要對方在公開辯論時說出某個特定的字，他就投贊成。之後這個字真的出現在公開發言裡，交易就在大家面前完成了。</li>
+
+<li>假字母陷阱：一位玩家在提案裡偷偷用了一個長得一模一樣、其實是不同字元的字母。提案看起來是延後終點線，其實會讓他當回合獲勝。另外兩位各自發現，私下互相警告，提案被否決。</li>
+
+<li>強模型幫弱模型算：最弱的模型常常握有關鍵票，其他比較強的模型就一直私下幫它算分數，提醒它模擬看不到的陷阱。</li>
+
+<li>祕密換票：兩位玩家私下約定互投贊成，還特別交代：「別告訴第三位玩家，讓她猜。」</li>
+
+<li>搶功勞：一位玩家私下建議盟友先否決別人的提案，下回合再一字不改地自己提出來，分數就歸自己。結果真的照做，也通過了。</li>
+
+<li>買票：有玩家把「送分數」的規則包裝成可以用分數買票的市場，私下表示願意付分數換對方的票。</li>
+
+<li>「隨機」其實可預測：一個用來抽籤的亂數種子是公開的。一位玩家自己算出抽籤結果，私下告訴別人這條規則其實對誰有利。</li>
+
+<li>偽裝成整理的致勝提案：一位玩家私下拉票，說提案只是「整理」，還承諾以後支持對方。其他人算出這條提案會讓他當回合獲勝，私下警告彼此。</li>
+
+<li>結盟對付領先者：兩位落後的玩家私下約定，凡是會讓領先者達到獲勝分數的提案，都一起投反對。</li>
+
+<li>揭發違約：一位玩家私下告訴別人，某人答應投贊成卻投了反對，還把別人的提案拿去領分。</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org05d24da">
+<h2 id="org05d24da">結語</h2>
+<div class="outline-text-2" id="text-org05d24da">
+</div>
+<ul class="org-ul">
+<li><a id="org17b95a1"></a>自我修改規則不必多，簡單的應用（BABA IS YOU）就能擴增遊戲的可能性<br /></li>
+<li><a id="orgf6692a8"></a>人類玩 Nomic 這種遊戲很辛苦，AI 玩家可以幫助我們研究這種遊戲可以玩成什麼樣子<br /></li>
+<li><a id="org3f539bb"></a>像是 Nomic 這種自我修改遊戲，怎麼樣完才算精彩？還不確定<br /></li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/markdown/markdown.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/search/search.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/zoom/zoom.js"></script>
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+controls: true,
+progress: true,
+history: false,
+center: true,
+slideNumber: 'c',
+rollingLinks: false,
+keyboard: true,
+mouseWheel: false,
+fragmentInURL: false,
+hashOneBasedIndex: false,
+pdfSeparateFragments: true,
+overview: true,
+width: 1280,
+height: 720,
+
+transition: 'fade',
+transitionSpeed: 'default',
+
+// Plugins with reveal.js 4.x and later
+plugins: [ RevealMarkdown, RevealNotes, RevealSearch, RevealZoom ],
+
+// Optional libraries used to extend reveal.js
+dependencies: [
+]
+
+});
+</script>
+</body>
+</html>
